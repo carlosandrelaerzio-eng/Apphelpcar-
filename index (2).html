@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HelpCar 🚗</title><style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #0f172a;
+  color: white;
+}
+
+header {
+  background: #1e293b;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  color: #38bdf8;
+}
+
+.container {
+  padding: 20px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.card:hover {
+  background: #334155;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #22c55e;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 10px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+.orcamento {
+  margin-top: 20px;
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.total {
+  font-size: 22px;
+  margin-top: 10px;
+  color: #22c55e;
+}
+</style></head><body><header>
+  <h1>HelpCar 🚗</h1>
+  <p>Socorro automotivo onde você estiver</p>
+</header><div class="container"><h2>Escolha o serviço</h2><div class="card" onclick="selecionarServico('Bateria', 80)">🔋 Bateria - R$80</div>
+<div class="card" onclick="selecionarServico('Pneu', 50)">🛞 Troca de pneu - R$50</div>
+<div class="card" onclick="selecionarServico('Carro não liga', 60)">🚗 Não liga - R$60</div>
+<div class="card" onclick="selecionarServico('Pane elétrica', 70)">⚡ Pane elétrica - R$70</div>
+<div class="card" onclick="selecionarServico('Diagnóstico eletrônico', 150)">💻🔧 Diagnóstico eletrônico - R$150</div><h2>Distância (KM)</h2>
+<input type="number" id="km" value="4" oninput="calcular()"><div class="orcamento">
+  <p>Serviço: <span id="servico">-</span></p>
+  <p>Valor do serviço: R$ <span id="precoServico">0</span></p>
+  <p>Taxa base: R$ 40</p>
+  <p>Deslocamento: R$ <span id="deslocamento">0</span></p>  <div class="total" id="total">Total: R$ 0</div>
+</div><button onclick="chamarWhatsApp()">Chamar no WhatsApp</button>
+
+</div><script>
+let servico = "";
+let precoServico = 0;
+let taxaBase = 40;
+
+function selecionarServico(nome, preco) {
+  servico = nome;
+  precoServico = preco;
+
+  document.getElementById("servico").innerText = nome;
+  document.getElementById("precoServico").innerText = preco.toFixed(2);
+
+  calcular();
+}
+
+function calcular() {
+  let km = parseFloat(document.getElementById("km").value) || 0;
+  let deslocamento = km * 2.5;
+  let total = deslocamento + taxaBase + precoServico;
+
+  document.getElementById("deslocamento").innerText = deslocamento.toFixed(2);
+  document.getElementById("total").innerText = "Total: R$ " + total.toFixed(2);
+}
+
+function chamarWhatsApp() {
+  let km = document.getElementById("km").value || 0;
+  let deslocamento = km * 2.5;
+  let total = deslocamento + taxaBase + precoServico;
+
+  let mensagem = `Olá, preciso de mecânico.
+Serviço: ${servico}
+Valor do serviço: R$ ${precoServico}
+Taxa base: R$ 40
+Deslocamento: R$ ${deslocamento.toFixed(2)}
+KM: ${km}
+Total: R$ ${total.toFixed(2)}`;
+
+  let url = "https://wa.me/5521965597917?text=" + encodeURIComponent(mensagem);
+  window.open(url, "_blank");
+}
+</script></body>
+</html>
